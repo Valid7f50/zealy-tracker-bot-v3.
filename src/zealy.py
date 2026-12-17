@@ -124,19 +124,25 @@ async def fetch_questboard(browser, project, semaphore):
             await page.close()
 
 
-async def fetch_all_questboards(projects, concurrency=4):
-    """Fetch projects concurrently; return exceptions alongside successful results."""
+async def fetch_all_questboards_in_browser(browser, projects, concurrency=4):
+    """Scan configured projects concurrently using an already-running browser."""
     semaphore = asyncio.Semaphore(concurrency)
+    return await asyncio.gather(
+        *(
+            fetch_questboard(browser, project, semaphore)
+            for project in projects
+        ),
+        return_exceptions=True,
+    )
 
+
+async def fetch_all_questboards(projects, concurrency=4):
+    """One-shot scanner retained for tests and standalone use."""
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True)
         try:
-            return await asyncio.gather(
-                *(
-                    fetch_questboard(browser, project, semaphore)
-                    for project in projects
-                ),
-                return_exceptions=True,
+            return await fetch_all_questboards_in_browser(
+                browser, projects, concurrency=concurrency
             )
         finally:
             await browser.close()
