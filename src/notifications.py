@@ -101,9 +101,9 @@ def build_message(kind, project, quest, detected_at):
     reward_line = f"\n<b>Reward:</b> {html.escape(reward)}" if reward else ""
 
     headings = {
-        "new": f"<b>{project_name} | 🆕 New quest</b>",
-        "reminder": f"<b>{project_name} | ⏳ Task unlocking soon</b>",
-        "unlocked": f"<b>{project_name} | 🔓 Quest available</b>",
+        "new": f"<b>{project_name} | V3 | 🆕 New quest</b>",
+        "reminder": f"<b>{project_name} | V3 | ⏳ Task unlocking soon</b>",
+        "unlocked": f"<b>{project_name} | V3 | 🔓 Quest available</b>",
     }
     if kind not in headings:
         raise ValueError(f"Unknown notification kind: {kind}")
