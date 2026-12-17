@@ -199,5 +199,4 @@ def detect_project_notifications(project, current_quests, project_state,
 
     project_state["initialized"] = True
     project_state["quests"] = next_quests
-    project_state["last_successful_scan"] = now.isoformat()
     return enqueued
