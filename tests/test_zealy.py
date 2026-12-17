@@ -59,14 +59,25 @@ class ValidateCategoriesTests(unittest.TestCase):
         categories = [
             {
                 "id": "category-1",
+                "totalQuestCount": 1,
                 "quests": [{"id": "same-id"}],
             },
             {
                 "id": "category-2",
+                "totalQuestCount": 1,
                 "quests": [{"id": "same-id"}],
             },
         ]
         with self.assertRaisesRegex(QuestboardFetchError, "Duplicate quest ID"):
+            validate_categories(categories, "sample")
+
+
+    def test_rejects_missing_total_count(self):
+        categories = [{
+            "id": "category-1",
+            "quests": [{"id": "quest-1"}],
+        }]
+        with self.assertRaisesRegex(QuestboardFetchError, "invalid totalQuestCount"):
             validate_categories(categories, "sample")
 
     def test_rejects_invalid_total_count(self):
