@@ -92,7 +92,7 @@ def detected_at_label(now):
 
 
 def build_message(kind, project, quest, detected_at):
-    """Build HTML Telegram text; every heading starts with the project name."""
+    """Build HTML Telegram text with the project name as the first banner text."""
     project_name = html.escape(project["name"])
     quest_name = html.escape(quest["name"])
     category = html.escape(quest["category_title"])
@@ -101,9 +101,9 @@ def build_message(kind, project, quest, detected_at):
     reward_line = f"\n<b>Reward:</b> {html.escape(reward)}" if reward else ""
 
     headings = {
-        "new": f"🆕 <b>{project_name} | New quest</b>",
-        "reminder": f"⏳ <b>{project_name} | Task unlocking soon</b>",
-        "unlocked": f"🔓 <b>{project_name} | Quest available</b>",
+        "new": f"<b>{project_name} | 🆕 New quest</b>",
+        "reminder": f"<b>{project_name} | ⏳ Task unlocking soon</b>",
+        "unlocked": f"<b>{project_name} | 🔓 Quest available</b>",
     }
     if kind not in headings:
         raise ValueError(f"Unknown notification kind: {kind}")
