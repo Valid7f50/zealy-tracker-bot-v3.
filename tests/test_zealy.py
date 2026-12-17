@@ -25,9 +25,8 @@ class ValidateCategoriesTests(unittest.TestCase):
         with self.assertRaises(QuestboardFetchError):
             validate_categories({}, "sample")
 
-    def test_rejects_empty_categories_response(self):
-        with self.assertRaises(QuestboardFetchError):
-            validate_categories([], "sample")
+    def test_accepts_empty_categories_response_for_no_tasks(self):
+        self.assertEqual(validate_categories([], "sample"), [])
 
     def test_rejects_incomplete_category(self):
         categories = [
