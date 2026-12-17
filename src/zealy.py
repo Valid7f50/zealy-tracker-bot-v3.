@@ -38,7 +38,7 @@ def validate_categories(categories, slug):
                 f"Category {category_id} for {slug} has no valid quests list"
             )
 
-        total = category.get("totalQuestCount", len(quests))
+        total = category.get("totalQuestCount")
         if isinstance(total, bool) or not isinstance(total, int) or total < 0:
             raise QuestboardFetchError(
                 f"Category {category_id} for {slug} has an invalid totalQuestCount"
