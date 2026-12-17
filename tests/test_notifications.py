@@ -61,7 +61,7 @@ class NotificationDetectionTests(unittest.TestCase):
         item = pending[enqueued[0]]
         self.assertEqual(item["kind"], "new")
         self.assertEqual(item["status"], "pending")
-        self.assertTrue(item["message"].startswith("<b>Sample Project | 🆕"))
+        self.assertTrue(item["message"].startswith("<b>Sample Project | V3 | 🆕"))
 
     def test_failed_delivery_can_remain_pending_without_losing_event(self):
         state = {"initialized": True, "quests": {}}
@@ -139,11 +139,15 @@ class NotificationDetectionTests(unittest.TestCase):
         )
         self.assertEqual(len(enqueued), 1)
         self.assertEqual(pending[enqueued[0]]["kind"], "unlocked")
-        self.assertTrue(pending[enqueued[0]]["message"].startswith("<b>Sample Project | 🔓"))
+        self.assertTrue(pending[enqueued[0]]["message"].startswith("<b>Sample Project | V3 | 🔓"))
+
+    def test_reminder_message_starts_with_project_and_v3_label(self):
+        message = build_message("reminder", self.project, self.quest, self.now)
+        self.assertTrue(message.startswith("<b>Sample Project | V3 | ⏳"))
 
     def test_every_message_starts_with_project_and_includes_detected_time(self):
         message = build_message("new", self.project, self.quest, self.now)
-        self.assertTrue(message.startswith("<b>Sample Project | 🆕"))
+        self.assertTrue(message.startswith("<b>Sample Project | V3 | 🆕"))
         self.assertIn("<b>Detected:</b>", message)
         self.assertIn("WAT", message)
         self.assertIn("https://zealy.io/cw/sample/questboard/category-1/quest-1", message)
