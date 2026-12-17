@@ -10,6 +10,7 @@ from pathlib import Path
 
 from src.notifications import detect_project_notifications, flatten_quests
 from src.state import load_state, save_state
+from src.state_sync import commit_and_push_state, pull_latest_state
 from src.telegram_delivery import deliver_pending_notifications, send_telegram_message
 from playwright.async_api import async_playwright
 
@@ -64,6 +65,7 @@ async def run_monitor(
     scanner=fetch_all_questboards,
     sender=send_telegram_message,
     now=None,
+    state_repo_path=None,
 ):
     """Run one scan cycle. Failed projects never overwrite their previous state."""
     if not token or not chat_id:
@@ -77,6 +79,8 @@ async def run_monitor(
     now = now.astimezone(timezone.utc)
 
     projects = load_projects(config_path)
+    if state_repo_path:
+        pull_latest_state(state_repo_path)
     state = load_state(state_path)
     results = await scanner(projects)
 
@@ -113,12 +117,26 @@ async def run_monitor(
     # Persist detections before attempting network delivery. A failed send can
     # therefore be retried on a later run without losing the detected event.
     save_state(state_path, state)
+    if state_repo_path:
+        commit_and_push_state(
+            state_repo_path,
+            state_file=Path(state_path).resolve().relative_to(
+                Path(state_repo_path).resolve()
+            ),
+        )
 
     delivery_summary = await deliver_pending_notifications(
         state["pending_notifications"], token, chat_id, now=now, sender=sender
     )
     # Persist attempt counters, retry deadlines, and confirmed Telegram message IDs.
     save_state(state_path, state)
+    if state_repo_path:
+        commit_and_push_state(
+            state_repo_path,
+            state_file=Path(state_path).resolve().relative_to(
+                Path(state_repo_path).resolve()
+            ),
+        )
 
     LOGGER.info(
         "Scan summary: %s; Telegram delivery: %s",
@@ -135,6 +153,7 @@ async def run_monitor_loop(
     state_path=DEFAULT_STATE,
     loop_seconds=270,
     interval_seconds=10,
+    state_repo_path=None,
 ):
     """Run repeated scan cycles with one shared Chromium browser.
 
@@ -165,6 +184,7 @@ async def run_monitor_loop(
                     config_path=config_path,
                     state_path=state_path,
                     scanner=scanner,
+                    state_repo_path=state_repo_path,
                 )
                 total_cycles += 1
 
@@ -190,6 +210,7 @@ async def main():
         token=os.getenv("TELEGRAM_BOT_TOKEN"),
         chat_id=os.getenv("TELEGRAM_CHAT_ID"),
         state_path=Path(os.getenv("STATE_PATH", str(DEFAULT_STATE))),
+        state_repo_path=Path(os.getenv("STATE_REPO_PATH")) if os.getenv("STATE_REPO_PATH") else None,
         loop_seconds=int(os.getenv("LOOP_SECONDS", "270")),
         interval_seconds=int(os.getenv("SCAN_INTERVAL_SECONDS", "10")),
     )
