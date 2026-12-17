@@ -1,8 +1,6 @@
 name: Zealy Tracker Monitor V3
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -47,7 +45,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STATE_PATH: state_store/state.json
           STATE_REPO_PATH: state_store
-          LOOP_SECONDS: "270"
+          LOOP_SECONDS: "210"
           SCAN_INTERVAL_SECONDS: "10"
           LOG_LEVEL: INFO
         run: python -m src.monitor
