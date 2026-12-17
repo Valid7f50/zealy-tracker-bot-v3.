@@ -1,37 +1,59 @@
 # Zealy Tracker Bot V3
 
-A GitHub Actions-based Zealy quest monitor with Telegram notifications.
+A Python and Playwright Zealy quest monitor with Telegram notifications, designed to run through GitHub Actions.
 
-## Goals
+## Implemented behavior
 
-- Detect quests by unique Zealy quest ID, not title.
-- Track newly added quests, locked quests, timer reminders, and unlocks.
-- Retry failed Telegram deliveries instead of silently losing notifications.
-- Persist monitoring state safely and reject incomplete or invalid scan results.
-- Put the project name first in every Telegram notification.
-- Include the detection timestamp in the Africa/Lagos time zone.
+- Tracks quests by unique Zealy quest ID.
+- Uses the first successful scan of each project as a quiet baseline.
+- Detects newly added quests, locked-to-unlocked transitions, and date-based unlock reminders.
+- Validates category and quest data, including explicit per-category quest totals, before accepting a scan.
+- Keeps a failed project's previous state while processing other successful projects.
+- Queues notifications before attempting delivery.
+- Retries failed Telegram sends with exponential backoff and Telegram's `retry_after` when supplied.
+- Saves state through atomic file replacement and refuses to silently reset corrupt or incompatible state.
+- Starts every notification with the project name and includes the detection time in Africa/Lagos time (WAT), down to seconds.
 
-## Planned monitoring flow
+## Repository layout
 
-1. GitHub Actions starts the monitor on a five-minute schedule or manual dispatch.
-2. The monitor fetches each configured Zealy questboard.
-3. It validates the response before changing tracked state.
-4. It compares quest IDs and evaluates locked-task conditions.
-5. It queues notifications and retries failed Telegram deliveries.
-6. It safely saves the updated state.
+- `config/projects.json`: enabled Zealy projects.
+- `data/state.json`: local state file used by the monitor.
+- `src/zealy.py`: Playwright questboard retrieval and completeness validation.
+- `src/notifications.py`: quest change detection and message construction.
+- `src/telegram_delivery.py`: Telegram API delivery and retry handling.
+- `src/state.py`: validated atomic state persistence.
+- `src/monitor.py`: scan and delivery orchestration.
+- `tests/`: unit and integration tests.
 
-## Configuration
+## Local run
 
-Project URLs and Telegram credentials will be supplied through configuration and GitHub Actions secrets. No credentials should be committed to this repository.
+Python 3.12 is recommended.
 
-## Reliability principles
+```bash
+python -m pip install -r requirements.txt
+playwright install chromium
+```
 
-- A failed or incomplete scan must not be treated as an empty questboard.
-- Invalid state must not silently reset to an empty state.
-- Notification delivery failures must remain retryable.
-- State writes should be atomic where the runtime supports it.
-- A project removed from configuration should not cause unrelated project state to be lost.
+Set the Telegram credentials as environment variables. Do not put credentials in source files or commit them.
 
-## Status
+```bash
+export TELEGRAM_BOT_TOKEN="your-bot-token"
+export TELEGRAM_CHAT_ID="your-chat-id"
+python -m src.monitor
+```
 
-Initial repository setup. Implementation and tests have not yet been added.
+On Windows PowerShell, use `$env:TELEGRAM_BOT_TOKEN` and `$env:TELEGRAM_CHAT_ID` to set the environment variables for the current terminal.
+
+## GitHub Actions deployment
+
+The unit-test workflow runs on pushes and pull requests. The scheduled monitor workflow and durable state-repository configuration will be added after the state storage destination and required repository secrets are confirmed.
+
+GitHub-hosted runners are temporary. A local state file alone does not preserve monitoring history between separate Actions runs. The production workflow must restore and save state in a persistent repository or another durable store.
+
+## Reliability notes
+
+- An HTTP error, invalid payload, missing total count, or partial questboard must not be interpreted as an empty board.
+- A failed project scan does not overwrite that project's previous state.
+- A notification is marked sent only after Telegram confirms it with a message ID.
+- Delivery is retryable, but an ambiguous network timeout can still result in a duplicate if Telegram accepted the message and its response was lost. Telegram's send API does not provide an idempotency key.
+- The monitor requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` at runtime.
