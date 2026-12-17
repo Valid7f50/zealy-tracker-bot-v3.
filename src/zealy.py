@@ -11,10 +11,15 @@ class QuestboardFetchError(RuntimeError):
 
 def validate_categories(categories, slug):
     """Validate the API payload and reject partial or ambiguous questboards."""
-    if not isinstance(categories, list) or not categories:
+    if not isinstance(categories, list):
         raise QuestboardFetchError(
-            f"Questboard response for {slug} was not a non-empty category list"
+            f"Questboard response for {slug} was not a category list"
         )
+
+    # Zealy can return an empty list for a community with no quests yet.
+    # Treat it as a valid empty baseline so later quests can be detected.
+    if not categories:
+        return []
 
     received_total = 0
     declared_total = 0
