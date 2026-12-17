@@ -13,21 +13,9 @@
       "enabled": true
     },
     {
-      "id": "rakebit",
-      "name": "Rakebit",
-      "url": "https://zealy.io/cw/rakebit/questboard",
-      "enabled": true
-    },
-    {
       "id": "oppsiwon",
       "name": "OopsIWon",
       "url": "https://zealy.io/cw/oppsiwon/questboard",
-      "enabled": true
-    },
-    {
-      "id": "zamnacoin",
-      "name": "ZAMNA Coin",
-      "url": "https://zealy.io/cw/zamnacoin/questboard",
       "enabled": true
     }
   ]
