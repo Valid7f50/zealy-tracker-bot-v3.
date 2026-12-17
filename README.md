@@ -1,6 +1,6 @@
 # Zealy Tracker Bot V3
 
-A Python and Playwright Zealy quest monitor with Telegram notifications, designed to run through GitHub Actions.
+A Python and Playwright Zealy quest monitor with Telegram notifications, designed to run through GitHub Actions. Its scan loop follows Tega's pattern: one Chromium browser stays open for a 270-second session, scans run concurrently every 10 seconds, and state is synchronized between cycles.
 
 ## Implemented behavior
 
@@ -46,7 +46,12 @@ On Windows PowerShell, use `$env:TELEGRAM_BOT_TOKEN` and `$env:TELEGRAM_CHAT_ID`
 
 ## GitHub Actions deployment
 
-The unit-test workflow runs on pushes and pull requests. The scheduled monitor workflow and durable state-repository configuration will be added after the state storage destination and required repository secrets are confirmed.
+The unit-test workflow runs on pushes and pull requests. The scheduled monitor workflow uses a separate private state repository. Configure the following GitHub Actions secrets in the V3 code repository:
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `STATE_REPO_TOKEN`: a fine-grained personal access token with Contents read/write access to the private V3 state repository.
+
+Create the private state repository with a `state.json` file at its root. The monitor workflow checks it out into `state_store/`; V3 never commits runtime state into this public code repository.
 
 GitHub-hosted runners are temporary. A local state file alone does not preserve monitoring history between separate Actions runs. The production workflow must restore and save state in a persistent repository or another durable store.
 
@@ -56,4 +61,4 @@ GitHub-hosted runners are temporary. A local state file alone does not preserve 
 - A failed project scan does not overwrite that project's previous state.
 - A notification is marked sent only after Telegram confirms it with a message ID.
 - Delivery is retryable, but an ambiguous network timeout can still result in a duplicate if Telegram accepted the message and its response was lost. Telegram's send API does not provide an idempotency key.
-- The monitor requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` at runtime.
+- The monitor requires `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, and the private state repository token in GitHub Actions.
