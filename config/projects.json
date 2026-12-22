@@ -1,12 +1,6 @@
 {
   "projects": [
     {
-      "id": "foreversfam",
-      "name": "Foreversfam",
-      "url": "https://zealy.io/cw/foreversfam/questboard",
-      "enabled": true
-    },
-    {
       "id": "mexc",
       "name": "MEXC",
       "url": "https://zealy.io/cw/mexc/questboard",
