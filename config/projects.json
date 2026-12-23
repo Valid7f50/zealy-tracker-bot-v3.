@@ -17,6 +17,12 @@
       "name": "Imperfect",
       "url": "https://zealy.io/cw/imperfect/questboard",
       "enabled": true
+    },
+    {
+      "id": "seedsexchange",
+      "name": "Seeds Exchange",
+      "url": "https://zealy.io/cw/seedsexchange/questboard",
+      "enabled": true
     }
   ]
 }
