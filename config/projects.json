@@ -11,6 +11,12 @@
       "name": "OopsIWon",
       "url": "https://zealy.io/cw/oppsiwon/questboard",
       "enabled": true
+    },
+    {
+      "id": "imperfect",
+      "name": "Imperfect",
+      "url": "https://zealy.io/cw/imperfect/questboard",
+      "enabled": true
     }
   ]
 }
