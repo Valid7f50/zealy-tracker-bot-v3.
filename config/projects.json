@@ -17,6 +17,12 @@
       "name": "Seeds Exchange",
       "url": "https://zealy.io/cw/seedsexchange/questboard",
       "enabled": true
+    },
+    {
+      "id": "mexc",
+      "name": "MEXC",
+      "url": "https://zealy.io/cw/mexc/questboard",
+      "enabled": true
     }
   ]
 }
