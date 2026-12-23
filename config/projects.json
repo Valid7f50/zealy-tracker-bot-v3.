@@ -1,12 +1,6 @@
 {
   "projects": [
     {
-      "id": "mexc",
-      "name": "MEXC",
-      "url": "https://zealy.io/cw/mexc/questboard",
-      "enabled": true
-    },
-    {
       "id": "oppsiwon",
       "name": "OopsIWon",
       "url": "https://zealy.io/cw/oppsiwon/questboard",
