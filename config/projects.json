@@ -23,6 +23,12 @@
       "name": "Travala",
       "url": "https://zealy.io/cw/travala/questboard",
       "enabled": true
+    },
+    {
+      "id": "seedsexchange",
+      "name": "Seeds Exchange",
+      "url": "https://zealy.io/cw/seedsexchange/questboard",
+      "enabled": true
     }
   ]
 }
