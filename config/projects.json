@@ -13,12 +13,6 @@
       "enabled": true
     },
     {
-      "id": "mexc",
-      "name": "MEXC",
-      "url": "https://zealy.io/cw/mexc/questboard",
-      "enabled": true
-    },
-    {
       "id": "travala",
       "name": "Travala",
       "url": "https://zealy.io/cw/travala/questboard",
