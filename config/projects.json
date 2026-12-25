@@ -7,12 +7,6 @@
       "enabled": true
     },
     {
-      "id": "imperfectcto",
-      "name": "Imperfect",
-      "url": "https://zealy.io/cw/imperfectcto/questboard",
-      "enabled": true
-    },
-    {
       "id": "travala",
       "name": "Travala",
       "url": "https://zealy.io/cw/travala/questboard",
