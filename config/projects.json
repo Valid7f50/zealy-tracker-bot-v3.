@@ -1,12 +1,6 @@
 {
   "projects": [
     {
-      "id": "oppsiwon",
-      "name": "OopsIWon",
-      "url": "https://zealy.io/cw/oppsiwon/questboard",
-      "enabled": true
-    },
-    {
       "id": "travala",
       "name": "Travala",
       "url": "https://zealy.io/cw/travala/questboard",
