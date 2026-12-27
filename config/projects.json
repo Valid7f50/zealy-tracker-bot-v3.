@@ -11,6 +11,12 @@
       "name": "Seeds Exchange",
       "url": "https://zealy.io/cw/seedsexchange/questboard",
       "enabled": true
+    },
+    {
+      "id": "kriptok",
+      "name": "KriptoK",
+      "url": "https://zealy.io/cw/kriptok/questboard",
+      "enabled": true
     }
   ]
 }
