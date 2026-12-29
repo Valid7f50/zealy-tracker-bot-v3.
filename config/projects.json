@@ -17,6 +17,12 @@
       "name": "KriptoK",
       "url": "https://zealy.io/cw/kriptok/questboard",
       "enabled": true
+    },
+    {
+      "id": "spendersclub",
+      "name": "SpendersClub",
+      "url": "https://zealy.io/cw/spendersclub/questboard",
+      "enabled": true
     }
   ]
 }
