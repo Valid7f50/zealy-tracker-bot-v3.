@@ -17,6 +17,12 @@
       "name": "SpendersClub",
       "url": "https://zealy.io/cw/spendersclub/questboard",
       "enabled": true
+    },
+    {
+      "id": "takefunded",
+      "name": "TakeFunded",
+      "url": "https://zealy.io/cw/takefunded/questboard",
+      "enabled": true
     }
   ]
 }
