@@ -1,18 +1,6 @@
 {
   "projects": [
     {
-      "id": "travala",
-      "name": "Travala",
-      "url": "https://zealy.io/cw/travala/questboard",
-      "enabled": true
-    },
-    {
-      "id": "kriptok",
-      "name": "KriptoK",
-      "url": "https://zealy.io/cw/kriptok/questboard",
-      "enabled": true
-    },
-    {
       "id": "spendersclub",
       "name": "SpendersClub",
       "url": "https://zealy.io/cw/spendersclub/questboard",
