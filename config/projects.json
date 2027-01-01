@@ -23,6 +23,12 @@
       "name": "TakeFunded",
       "url": "https://zealy.io/cw/takefunded/questboard",
       "enabled": true
+    },
+    {
+      "id": "kalecosystem",
+      "name": "Kalecosystem",
+      "url": "https://zealy.io/cw/kalecosystem/questboard",
+      "enabled": true
     }
   ]
 }
