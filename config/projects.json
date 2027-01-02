@@ -17,12 +17,6 @@
       "name": "Kalecosystem",
       "url": "https://zealy.io/cw/kalecosystem/questboard",
       "enabled": true
-    },
-    {
-      "id": "tagspace",
-      "name": "TagSpace",
-      "url": "https://zealy.io/cw/tagspace/questboard",
-      "enabled": true
     }
   ]
 }
